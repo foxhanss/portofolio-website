@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Farhan Firmansyah – Software developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff;
+      --fg: #000;
+      --muted: #5f5f5f;
+      --line: #000;
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #000;
+        --fg: #fff;
+        --muted: #a3a3a3;
+        --line: #fff;
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #000;
+      --fg: #fff;
+      --muted: #a3a3a3;
+      --line: #fff;
+      color-scheme: dark
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+      scroll-behavior: smooth
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased
+    }
+
+    a {
+      color: inherit
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--fg);
+      outline-offset: 3px
+    }
+
+    .wrap {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 3rem)
+    }
+
+    .ic {
+      width: 1.1em;
+      height: 1.1em;
+      flex: none
+    }
+
+    header .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem
+    }
+
+    header strong {
+      font-weight: 500
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center
+    }
+
+    nav a {
+      text-decoration: none;
+      font-size: .95rem
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px
+    }
+
+    #tema {
+      font: inherit;
+      font-size: .95rem;
+      background: none;
+      color: inherit;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .25rem .9rem;
+      cursor: pointer
+    }
+
+    #tema:hover {
+      background: var(--fg);
+      color: var(--bg)
+    }
+
+    /* hero + lens */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      cursor: crosshair;
+      touch-action: pan-y
+    }
+
+    .hero .wrap {
+      padding-top: clamp(3rem, 9vw, 7rem);
+      padding-bottom: clamp(3rem, 7vw, 5rem)
+    }
+
+    .lens {
+      position: absolute;
+      inset: 0;
+      background: var(--fg);
+      color: var(--bg);
+      clip-path: circle(0px at 50% 50%);
+      pointer-events: none
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-weight: 800;
+      line-height: .88;
+      letter-spacing: -.05em;
+      font-size: clamp(3rem, 13.5vw, 10.5rem)
+    }
+
+    .hero h1 span {
+      display: block;
+      overflow: hidden;
+      padding-bottom: .14em;
+      margin-bottom: -.1em
+    }
+
+    .hero h1 i {
+      display: block;
+      font-style: normal;
+      animation: naik .9s cubic-bezier(.2, .7, .1, 1) both
+    }
+
+    .hero h1 span:nth-child(2) i {
+      animation-delay: .12s
+    }
+
+    @keyframes naik {
+      from {
+        transform: translateY(105%)
+      }
+
+      to {
+        transform: none
+      }
+    }
+
+    .hero p {
+      max-width: 36rem;
+      margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+      line-height: 1.4;
+      font-weight: 500
+    }
+
+    .hero small {
+      display: block;
+      margin-top: 1rem;
+      font-size: 1rem;
+      font-weight: 400;
+      opacity: .7
+    }
+
+    section {
+      border-top: 1px solid var(--line);
+      padding: clamp(2.5rem, 6vw, 4.5rem) 0
+    }
+
+    h2 {
+      margin: 0 0 2.5rem;
+      font-size: 1rem;
+      font-weight: 500
+    }
+
+    /* stack */
+    .tumpukan {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line)
+    }
+
+    .tumpukan li {
+      background: var(--bg);
+      padding: clamp(1rem, 3vw, 2rem);
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      min-height: clamp(8rem, 20vw, 13rem);
+      justify-content: space-between
+    }
+
+    .tumpukan .ic {
+      width: clamp(2rem, 6vw, 3.5rem);
+      height: clamp(2rem, 6vw, 3.5rem)
+    }
+
+    .tumpukan b {
+      font-size: clamp(1rem, 2.4vw, 1.5rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      line-height: 1.1
+    }
+
+    .tumpukan small {
+      display: block;
+      font-size: .85rem;
+      color: var(--muted)
+    }
+
+    .tumpukan li:hover {
+      background: var(--fg);
+      color: var(--bg)
+    }
+
+    .tumpukan li:hover small {
+      color: inherit
+    }
+
+    /* projects */
+    .karya {
+      list-style: none;
+      margin: 0;
+      padding: 0
+    }
+
+    .karya li {
+      display: grid;
+      grid-template-columns: 5rem 1fr 9rem;
+      gap: 1.5rem;
+      align-items: start;
+      padding: 2rem clamp(0rem, 1vw, .75rem);
+      margin: 0 calc(-1 * clamp(0rem, 1vw, .75rem));
+      border-bottom: 1px solid var(--line)
+    }
+
+    .karya li:first-child {
+      border-top: 1px solid var(--line)
+    }
+
+    .karya li:hover {
+      background: var(--fg);
+      color: var(--bg)
+    }
+
+    .karya h3 {
+      margin: 0 0 .75rem;
+      font-size: clamp(1.9rem, 6vw, 4.25rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: .98;
+      transition: transform .3s cubic-bezier(.2, .7, .1, 1)
+    }
+
+    .karya li:hover h3 {
+      transform: translateX(.6rem)
+    }
+
+    .karya .thn,
+    .karya .ket {
+      color: var(--muted);
+      font-size: .95rem
+    }
+
+    .karya li:hover .thn,
+    .karya li:hover .ket {
+      color: inherit
+    }
+
+    .karya .ket {
+      margin: 0;
+      max-width: 34rem
+    }
+
+    .karya .peran {
+      text-align: right;
+      font-size: .95rem
+    }
+
+    .st {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: 1.25rem
+    }
+
+    .st span {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      padding: .2rem .75rem .2rem .55rem;
+      font-size: .875rem
+    }
+
+    /* about */
+    .tentang {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: clamp(2rem, 6vw, 5rem)
+    }
+
+    .tentang h2 {
+      margin: 0
+    }
+
+    .besar {
+      margin: 0 0 2rem;
+      font-size: clamp(1.7rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -.035em;
+      line-height: 1.05
+    }
+
+    .tentang p {
+      margin: 0 0 1.25rem;
+      max-width: 38rem
+    }
+
+    .garis {
+      margin: 2.5rem 0 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line)
+    }
+
+    .garis li {
+      display: grid;
+      grid-template-columns: 5rem 1fr;
+      gap: 1rem;
+      padding: .8rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: .95rem
+    }
+
+    .garis b {
+      font-weight: 800
+    }
+
+    /* contact */
+    .kontak {
+      background: var(--fg);
+      color: var(--bg);
+      border-top: 0
+    }
+
+    .kontak :focus-visible {
+      outline-color: var(--bg)
+    }
+
+    .kontak h2 {
+      opacity: .7
+    }
+
+    .kontak a.surel {
+      display: inline-block;
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: 1;
+      font-size: clamp(1.35rem, 5.6vw, 4.25rem);
+      text-decoration: none;
+      border-bottom: .06em solid currentColor;
+      overflow-wrap: anywhere
+    }
+
+    .kontak a.surel:hover {
+      background: var(--bg);
+      color: var(--fg)
+    }
+
+    .kontak p {
+      margin: 1.75rem 0 0;
+      opacity: .8
+    }
+
+    footer {
+      padding: 1.5rem 0 2.5rem;
+      font-size: .9rem;
+      background: var(--fg);
+      color: var(--bg)
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: .7
+    }
+
+    @media (max-width:760px) {
+      .karya li {
+        grid-template-columns: 1fr;
+        gap: .5rem
+      }
+
+      .karya .peran {
+        text-align: left
+      }
+
+      .tentang {
+        grid-template-columns: 1fr
+      }
+
+      nav {
+        gap: 1rem
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .hero h1 i {
+        animation: none
+      }
+
+      html {
+        scroll-behavior: auto
+      }
+
+      .karya h3 {
+        transition: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="php" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <ellipse cx="12" cy="12" rx="10.5" ry="6.5" />
+        </g><text x="12" y="14.9" text-anchor="middle" font-size="8.5" font-weight="800"
+          font-family="Schibsted Grotesk,Arial,sans-serif" fill="currentColor">php</text>
+      </symbol>
+      <symbol id="laravel" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M12 2.5l8.5 4.9v9.2L12 21.5l-8.5-4.9V7.4z" />
+          <path d="M3.5 7.4L12 12.3l8.5-4.9M12 12.3v9.2" />
+        </g>
+      </symbol>
+      <symbol id="java" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M5 12h12v3a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" />
+          <path d="M17 13h1.5a2 2 0 0 1 0 4H16.5M8 3.5c-1.5 2 1.5 3 0 5.5M12 3c-1.5 2 1.5 3 0 6M4 21.5h14" />
+        </g>
+      </symbol>
+      <symbol id="mysql" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" />
+          <path
+            d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8" />
+        </g>
+      </symbol>
+      <symbol id="html" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M3.5 2.5h17L19 19l-7 2.5L5 19z" />
+        </g><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="800"
+          font-family="Schibsted Grotesk,Arial,sans-serif" fill="currentColor">5</text>
+      </symbol>
+      <symbol id="css" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M3.5 2.5h17L19 19l-7 2.5L5 19z" />
+        </g><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="800"
+          font-family="Schibsted Grotesk,Arial,sans-serif" fill="currentColor">3</text>
+      </symbol>
+      <symbol id="js" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2.75" y="2.75" width="18.5" height="18.5" />
+        </g><text x="19.5" y="19" text-anchor="end" font-size="9.5" font-weight="800"
+          font-family="Schibsted Grotesk,Arial,sans-serif" fill="currentColor">JS</text>
+      </symbol>
+      <symbol id="git" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M12 2l10 10-10 10L2 12z" />
+          <circle cx="9.5" cy="8.5" r="1.3" />
+          <circle cx="9.5" cy="15.5" r="1.3" />
+          <circle cx="14.8" cy="11.2" r="1.3" />
+          <path d="M9.5 9.8v4.4M9.5 10.4c0 1 3 .9 4-.2" />
+        </g>
+      </symbol>
+      <symbol id="figma" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M12 2H9a3 3 0 0 0 0 6h3zM12 2h3a3 3 0 0 1 0 6h-3zM12 8H9a3 3 0 0 0 0 6h3zM12 14H9a3 3 0 1 0 3 3z" />
+          <circle cx="15" cy="11" r="3" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header>
+    <div class="wrap">
+      <strong>Farhan Firmansyah</strong>
+      <nav aria-label="Navigasi utama">
+        <a href="#tumpukan">Teknologi</a>
+        <a href="#karya">Proyek</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#kontak">Kontak</a>
+        <button id="tema" type="button" aria-label="Ganti tema terang atau gelap">Ganti tema</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero" id="hero">
+      <div class="wrap" id="isi">
+        <h1><span><i>Farhan</i></span><span><i>Firmansyah</i></span></h1>
+        <p>Lulusan Teknik Informatika yang membangun aplikasi web dan desktop dengan PHP, Laravel, Java, dan MySQL.
+          <small>Terbuka untuk posisi software developer. Geser kursor atau jari di atas nama saya.</small>
+        </p>
+      </div>
+      <div class="lens" id="lensa" aria-hidden="true"></div>
+    </div>
+
+    <section id="tumpukan">
+      <div class="wrap">
+        <h2>Teknologi yang saya pakai</h2>
+        <ul class="tumpukan" id="grid"></ul>
+      </div>
+    </section>
+
+    <section id="karya">
+      <div class="wrap">
+        <h2>Proyek</h2>
+        <ul class="karya">
+          <li data-s="php mysql"><span class="thn">2026</span>
+            <div>
+              <h3>Rekomendasi Layanan Salon</h3>
+              <p class="ket">Aplikasi web untuk memilih layanan salon sesuai kategori dan kebutuhan, lengkap dengan
+                deskripsi dan harga.</p>
+              <div class="st"></div>
+            </div><span class="peran">Proyek individu</span>
+          </li>
+          <li data-s="java mysql"><span class="thn">2025</span>
+            <div>
+              <h3>Pengarsipan Oke Salon</h3>
+              <p class="ket">Aplikasi desktop untuk mencatat dan mengarsipkan data, dengan tambah, lihat, ubah, hapus,
+                dan pencarian arsip.</p>
+              <div class="st"></div>
+            </div><span class="peran">Proyek kelompok</span>
+          </li>
+          <li data-s="laravel php mysql"><span class="thn">2025</span>
+            <div>
+              <h3>Rekomendasi Wisata Jawa</h3>
+              <p class="ket">Aplikasi web untuk menemukan destinasi wisata di Pulau Jawa berdasarkan preferensi dan
+                kriteria pengguna.</p>
+              <div class="st"></div>
+            </div><span class="peran">Proyek kelompok</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tentang">
+      <div class="wrap tentang">
+        <h2>Tentang</h2>
+        <div>
+          <p class="besar">Teliti pada detail, terbiasa bekerja dalam tim.</p>
+          <p>Saya lulusan S1 Teknik Informatika Universitas Indraprasta PGRI dengan IPK 3,56. Lewat proyek kuliah, baik
+            sendiri maupun berkelompok, saya belajar membangun aplikasi web dan desktop serta merancang database.</p>
+          <p>Skripsi saya membahas sistem pendukung keputusan pemilihan layanan salon dengan metode Analytical Hierarchy
+            Process (AHP) pada Oke Salon.</p>
+          <ul class="garis">
+            <li><b>2022</b><span>Mulai kuliah Teknik Informatika</span></li>
+            <li><b>2024</b><span>Anggota KPPS, membantu administrasi dan penghitungan suara</span></li>
+            <li><b>2025</b><span>Dua proyek kelompok: aplikasi wisata dan pengarsipan</span></li>
+            <li><b>2026</b><span>Proyek individu dan skripsi, lulus Agustus</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak" class="kontak">
+      <div class="wrap">
+        <h2>Kontak</h2>
+        <a class="surel" href="mailto:farhanfirmansyah187@gmail.com">farhanfirmansyah187@gmail.com</a>
+        <p>Atau telepon <a href="tel:+6285213289116">085213289116</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Farhan Firmansyah</span>
+      <span>Jatisampurna, Kota Bekasi, Jawa Barat</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var S = { php: ['PHP', 'Bahasa'], laravel: ['Laravel', 'Framework'], java: ['Java', 'Bahasa'], mysql: ['MySQL', 'Database'], html: ['HTML', 'Web'], css: ['CSS', 'Web'], js: ['JavaScript', 'Web'], git: ['Git', 'Alat'], figma: ['Figma', 'Alat'] };
+      function ic(k) { return '<svg class="ic" aria-hidden="true"><use href="#' + k + '"/></svg>' }
+      document.getElementById('grid').innerHTML = Object.keys(S).map(function (k) {
+        return '<li>' + ic(k) + '<div><b>' + S[k][0] + '</b><small>' + S[k][1] + '</small></div></li>'
+      }).join('');
+      document.querySelectorAll('.karya li').forEach(function (li) {
+        li.querySelector('.st').innerHTML = li.dataset.s.split(' ').map(function (k) { return '<span>' + ic(k) + S[k][0] + '</span>' }).join('');
+      });
+
+      var root = document.documentElement, btn = document.getElementById('tema');
+      try { var t = localStorage.getItem('tema'); if (t) root.setAttribute('data-theme', t) } catch (e) { }
+      btn.addEventListener('click', function () {
+        var g = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+        var n = g ? 'light' : 'dark'; root.setAttribute('data-theme', n);
+        try { localStorage.setItem('tema', n) } catch (e) { }
+      });
+
+      var hero = document.getElementById('hero'), lensa = document.getElementById('lensa');
+      var c = document.getElementById('isi').cloneNode(true);
+      c.removeAttribute('id');
+      c.querySelectorAll('i').forEach(function (i) { i.style.animation = 'none' });
+      lensa.appendChild(c);
+      var x = 0, y = 0, r = 0, tx = 0, ty = 0, tr = 0, on = false;
+      function tick() {
+        x += (tx - x) * .2; y += (ty - y) * .2; r += (tr - r) * .15;
+        lensa.style.clipPath = 'circle(' + r.toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px)';
+        if (Math.abs(tr - r) > .5 || Math.abs(tx - x) > .5 || Math.abs(ty - y) > .5) requestAnimationFrame(tick); else on = false;
+      }
+      function go() { if (!on) { on = true; requestAnimationFrame(tick) } }
+      hero.addEventListener('pointermove', function (e) {
+        var b = hero.getBoundingClientRect(); tx = e.clientX - b.left; ty = e.clientY - b.top; tr = Math.min(220, b.width * .32);
+        if (r < 1) { x = tx; y = ty } go();
+      });
+      hero.addEventListener('pointerleave', function () { tr = 0; go() });
+    })();
+  </script>
+</body>
+
+</html>
