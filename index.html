@@ -2,670 +2,2165 @@
 <html lang="id">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Farhan Firmansyah – Software developer</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Portofolio Farhan Firmansyah, Fresh Graduate Teknik Informatika yang memiliki minat pada Web Development dan Software Development.">
+  <meta name="author" content="Farhan Firmansyah">
+  <meta name="theme-color" content="#ffffff">
+  <title>Farhan Firmansyah | Software Developer</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;800&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
+
+  <!-- Font Awesome untuk ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
   <style>
     :root {
       --bg: #fff;
-      --fg: #000;
-      --muted: #5f5f5f;
-      --line: #000;
+      --fg: #111;
+      --muted: #666;
+      --line: #222;
+      --surface: #f5f5f5;
+      --card-bg: #fff;
+      --project-button-bg: #111;
+      --project-button-text: #fff;
       color-scheme: light;
-      box-sizing: border-box;
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px)
-    }
-
-    @media (prefers-color-scheme:dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #000;
-        --fg: #fff;
-        --muted: #a3a3a3;
-        --line: #fff;
-        color-scheme: dark
-      }
     }
 
     :root[data-theme="dark"] {
-      --bg: #000;
-      --fg: #fff;
-      --muted: #a3a3a3;
-      --line: #fff;
-      color-scheme: dark
+      --bg: #0b0b0b;
+      --fg: #f5f5f5;
+      --muted: #aaa;
+      --line: #555;
+      --surface: #191919;
+      --card-bg: #171717;
+      --project-button-bg: #f5f5f5;
+      --project-button-text: #111;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     html {
-      scroll-padding-top: env(safe-area-inset-top, 0px);
-      scroll-behavior: smooth
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: inherit
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
     }
 
     body {
       margin: 0;
       background: var(--bg);
       color: var(--fg);
-      font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      font-size: 1.0625rem;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased
+      font-family: "Schibsted Grotesk", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background .25s, color .25s;
     }
 
     a {
-      color: inherit
+      color: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
     }
 
     :focus-visible {
       outline: 2px solid var(--fg);
-      outline-offset: 3px
+      outline-offset: 4px;
     }
 
     .wrap {
-      max-width: 72rem;
-      margin: 0 auto;
-      padding: 0 clamp(1.25rem, 4vw, 3rem)
+      width: min(100% - 48px, 1152px);
+      margin: auto;
     }
 
     .ic {
-      width: 1.1em;
-      height: 1.1em;
-      flex: none
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    /* HEADER */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
     }
 
     header .wrap {
+      min-height: 76px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      padding-top: 1.5rem;
-      padding-bottom: 1.5rem
+      gap: 20px;
     }
 
     header strong {
-      font-weight: 500
+      font-weight: 700;
     }
 
     nav {
       display: flex;
-      gap: 1.5rem;
-      align-items: center
+      align-items: center;
+      gap: 24px;
     }
 
     nav a {
       text-decoration: none;
-      font-size: .95rem
+      font-size: .9rem;
     }
 
     nav a:hover {
       text-decoration: underline;
-      text-underline-offset: 4px
+      text-underline-offset: 5px;
     }
 
-    #tema {
-      font: inherit;
-      font-size: .95rem;
-      background: none;
-      color: inherit;
+    #themeButton {
+      background: transparent;
+      color: var(--fg);
       border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: .25rem .9rem;
-      cursor: pointer
+      border-radius: 30px;
+      padding: 7px 15px;
+      cursor: pointer;
+      font: inherit;
+      font-size: .85rem;
     }
 
-    #tema:hover {
+    #themeButton:hover {
       background: var(--fg);
-      color: var(--bg)
+      color: var(--bg);
     }
 
-    /* hero + lens */
+    /* HERO */
+
     .hero {
       position: relative;
       overflow: hidden;
+      border-bottom: 1px solid var(--line);
       cursor: crosshair;
-      touch-action: pan-y
+      touch-action: pan-y;
     }
 
     .hero .wrap {
-      padding-top: clamp(3rem, 9vw, 7rem);
-      padding-bottom: clamp(3rem, 7vw, 5rem)
+      padding-top: clamp(75px, 10vw, 120px);
+      padding-bottom: 85px;
     }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.5fr .8fr;
+      align-items: center;
+      gap: 50px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(3.5rem, 10vw, 8.5rem);
+      font-weight: 800;
+      line-height: .9;
+      letter-spacing: -.075em;
+    }
+
+    .hero h1 span {
+      display: block;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin-top: 35px;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    .hero small {
+      display: block;
+      margin-top: 15px;
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 400;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 25px;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .hero-label::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, .12);
+    }
+
+    /* ID CARD */
+
+    .id-card-area {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1100px;
+      min-height: 350px;
+      cursor: default;
+    }
+
+    .id-card {
+      position: relative;
+      width: min(100%, 340px);
+      min-height: 390px;
+      padding: 25px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--card-bg);
+      box-shadow: 15px 20px 0 var(--surface);
+      transform-style: preserve-3d;
+      animation: cardFloat 5s ease-in-out infinite;
+      transition: box-shadow .3s, border-color .3s;
+      will-change: transform;
+    }
+
+    .id-card:hover {
+      box-shadow: 20px 25px 0 var(--surface);
+    }
+
+    .id-card::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      top: -110px;
+      right: -100px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      opacity: .35;
+      pointer-events: none;
+    }
+
+    .id-card::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      bottom: -90px;
+      left: -75px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      opacity: .35;
+      pointer-events: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 25px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-brand {
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    .card-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 5px 9px;
+      font-size: .65rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    .card-status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: #16a34a;
+      border-radius: 50%;
+    }
+
+    .card-profile {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-avatar {
+      width: 88px;
+      height: 105px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 8px;
+    }
+
+    .card-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .card-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -.04em;
+    }
+
+    .card-role {
+      color: var(--muted);
+      font-size: .72rem;
+      margin-top: 7px;
+      line-height: 1.5;
+    }
+
+    .card-divider {
+      height: 1px;
+      background: var(--line);
+      margin: 24px 0;
+      opacity: .65;
+    }
+
+    .card-info {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 15px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-info-label {
+      display: block;
+      color: var(--muted);
+      font-size: .65rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 5px;
+    }
+
+    .card-info-value {
+      font-size: .78rem;
+      font-weight: 600;
+    }
+
+    .card-gpa {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -.06em;
+      line-height: 1;
+    }
+
+    .card-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-skills span {
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 4px 9px;
+      font-size: .65rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 23px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-footer small {
+      color: var(--muted);
+      font-size: .62rem;
+      letter-spacing: .08em;
+    }
+
+    .card-mark {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -.12em;
+    }
+
+    @keyframes cardFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(2deg);
+      }
+
+      50% {
+        transform: translateY(-13px) rotate(-1deg);
+      }
+    }
+
+    /* LENS EFFECT */
 
     .lens {
       position: absolute;
       inset: 0;
       background: var(--fg);
       color: var(--bg);
-      clip-path: circle(0px at 50% 50%);
-      pointer-events: none
+      clip-path: circle(0 at 50% 50%);
+      pointer-events: none;
+      z-index: 2;
     }
 
-    .hero h1 {
-      margin: 0;
-      font-weight: 800;
-      line-height: .88;
-      letter-spacing: -.05em;
-      font-size: clamp(3rem, 13.5vw, 10.5rem)
+    .lens .hero-layout {
+      pointer-events: none;
     }
 
-    .hero h1 span {
-      display: block;
-      overflow: hidden;
-      padding-bottom: .14em;
-      margin-bottom: -.1em
+    .lens .id-card {
+      border-color: var(--bg);
+      background: var(--fg);
+      box-shadow: 15px 20px 0 rgba(255, 255, 255, .1);
     }
 
-    .hero h1 i {
-      display: block;
-      font-style: normal;
-      animation: naik .9s cubic-bezier(.2, .7, .1, 1) both
+    .lens .card-status,
+    .lens .card-avatar,
+    .lens .card-skills span {
+      border-color: var(--bg);
     }
 
-    .hero h1 span:nth-child(2) i {
-      animation-delay: .12s
+    .lens .card-avatar {
+      background: rgba(255, 255, 255, .08);
     }
 
-    @keyframes naik {
-      from {
-        transform: translateY(105%)
-      }
-
-      to {
-        transform: none
-      }
+    .lens .card-divider {
+      background: var(--bg);
     }
 
-    .hero p {
-      max-width: 36rem;
-      margin: clamp(2rem, 5vw, 3.5rem) 0 0;
-      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
-      line-height: 1.4;
-      font-weight: 500
+    .lens .id-card::before,
+    .lens .id-card::after {
+      border-color: var(--bg);
     }
 
-    .hero small {
-      display: block;
-      margin-top: 1rem;
-      font-size: 1rem;
-      font-weight: 400;
-      opacity: .7
-    }
+    /* GENERAL SECTION */
 
     section {
-      border-top: 1px solid var(--line);
-      padding: clamp(2.5rem, 6vw, 4.5rem) 0
+      padding: clamp(60px, 8vw, 100px) 0;
+      border-bottom: 1px solid var(--line);
     }
 
-    h2 {
-      margin: 0 0 2.5rem;
-      font-size: 1rem;
-      font-weight: 500
+    .section-title {
+      margin: 0 0 45px;
+      font-size: .95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
     }
 
-    /* stack */
-    .tumpukan {
-      list-style: none;
-      margin: 0;
-      padding: 0;
+    /* TECHNOLOGY */
+
+    .technology-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 1px;
+      border: 1px solid var(--line);
       background: var(--line);
-      border: 1px solid var(--line)
+      list-style: none;
+      padding: 0;
+      margin: 0;
     }
 
-    .tumpukan li {
+    .technology-grid li {
       background: var(--bg);
-      padding: clamp(1rem, 3vw, 2rem);
+      padding: 25px;
+      min-height: 145px;
       display: flex;
       flex-direction: column;
-      gap: .5rem;
-      min-height: clamp(8rem, 20vw, 13rem);
-      justify-content: space-between
+      justify-content: space-between;
+      gap: 15px;
+      transition: background .25s, color .25s;
     }
 
-    .tumpukan .ic {
-      width: clamp(2rem, 6vw, 3.5rem);
-      height: clamp(2rem, 6vw, 3.5rem)
-    }
-
-    .tumpukan b {
-      font-size: clamp(1rem, 2.4vw, 1.5rem);
-      font-weight: 800;
-      letter-spacing: -.02em;
-      line-height: 1.1
-    }
-
-    .tumpukan small {
-      display: block;
-      font-size: .85rem;
-      color: var(--muted)
-    }
-
-    .tumpukan li:hover {
-      background: var(--fg);
-      color: var(--bg)
-    }
-
-    .tumpukan li:hover small {
-      color: inherit
-    }
-
-    /* projects */
-    .karya {
-      list-style: none;
-      margin: 0;
-      padding: 0
-    }
-
-    .karya li {
-      display: grid;
-      grid-template-columns: 5rem 1fr 9rem;
-      gap: 1.5rem;
-      align-items: start;
-      padding: 2rem clamp(0rem, 1vw, .75rem);
-      margin: 0 calc(-1 * clamp(0rem, 1vw, .75rem));
-      border-bottom: 1px solid var(--line)
-    }
-
-    .karya li:first-child {
-      border-top: 1px solid var(--line)
-    }
-
-    .karya li:hover {
-      background: var(--fg);
-      color: var(--bg)
-    }
-
-    .karya h3 {
-      margin: 0 0 .75rem;
-      font-size: clamp(1.9rem, 6vw, 4.25rem);
-      font-weight: 800;
-      letter-spacing: -.04em;
-      line-height: .98;
-      transition: transform .3s cubic-bezier(.2, .7, .1, 1)
-    }
-
-    .karya li:hover h3 {
-      transform: translateX(.6rem)
-    }
-
-    .karya .thn,
-    .karya .ket {
-      color: var(--muted);
-      font-size: .95rem
-    }
-
-    .karya li:hover .thn,
-    .karya li:hover .ket {
-      color: inherit
-    }
-
-    .karya .ket {
-      margin: 0;
-      max-width: 34rem
-    }
-
-    .karya .peran {
-      text-align: right;
-      font-size: .95rem
-    }
-
-    .st {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .5rem;
-      margin-top: 1.25rem
-    }
-
-    .st span {
-      display: inline-flex;
-      align-items: center;
-      gap: .45rem;
-      border: 1px solid currentColor;
-      border-radius: 999px;
-      padding: .2rem .75rem .2rem .55rem;
-      font-size: .875rem
-    }
-
-    /* about */
-    .tentang {
-      display: grid;
-      grid-template-columns: 1fr 1.3fr;
-      gap: clamp(2rem, 6vw, 5rem)
-    }
-
-    .tentang h2 {
-      margin: 0
-    }
-
-    .besar {
-      margin: 0 0 2rem;
-      font-size: clamp(1.7rem, 4vw, 3rem);
-      font-weight: 800;
-      letter-spacing: -.035em;
-      line-height: 1.05
-    }
-
-    .tentang p {
-      margin: 0 0 1.25rem;
-      max-width: 38rem
-    }
-
-    .garis {
-      margin: 2.5rem 0 0;
-      padding: 0;
-      list-style: none;
-      border-top: 1px solid var(--line)
-    }
-
-    .garis li {
-      display: grid;
-      grid-template-columns: 5rem 1fr;
-      gap: 1rem;
-      padding: .8rem 0;
-      border-bottom: 1px solid var(--line);
-      font-size: .95rem
-    }
-
-    .garis b {
-      font-weight: 800
-    }
-
-    /* contact */
-    .kontak {
+    .technology-grid li:hover {
       background: var(--fg);
       color: var(--bg);
-      border-top: 0
     }
 
-    .kontak :focus-visible {
-      outline-color: var(--bg)
+    .technology-grid .tech-logo {
+      width: 35px;
+      height: 35px;
+      object-fit: contain;
+      display: block;
+      filter: none;
+      transition: transform .25s, filter .25s;
     }
 
-    .kontak h2 {
-      opacity: .7
+    .technology-grid li:hover .tech-logo {
+      filter: invert(1);
+      transform: translateY(-3px);
     }
 
-    .kontak a.surel {
-      display: inline-block;
-      font-weight: 800;
+    .technology-grid b {
+      display: block;
+      font-size: 1.05rem;
+      line-height: 1.2;
+    }
+
+    .technology-grid small {
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .technology-grid li:hover small {
+      color: inherit;
+    }
+
+    /* PROJECTS */
+
+    .projects {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .projects li {
+      display: grid;
+      grid-template-columns: 65px minmax(0, 1fr) auto;
+      gap: 25px;
+      align-items: start;
+      padding: 35px 20px;
+      border-top: 1px solid var(--line);
+      transition: background .25s, color .25s;
+    }
+
+    .projects li:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .projects li:hover {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    .project-year {
+      color: var(--muted);
+      font-size: .85rem;
+      padding-top: 5px;
+    }
+
+    .projects h3 {
+      margin: 0 0 15px;
+      font-size: clamp(1.5rem, 3.5vw, 2.7rem);
+      line-height: 1.12;
       letter-spacing: -.045em;
-      line-height: 1;
-      font-size: clamp(1.35rem, 5.6vw, 4.25rem);
+      font-weight: 800;
+    }
+
+    .projects .description {
+      max-width: 650px;
+      margin: 0;
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    .projects li:hover .description,
+    .projects li:hover .project-year {
+      color: inherit;
+      opacity: .75;
+    }
+
+    .project-role {
+      display: block;
+      margin-top: 17px;
+      color: var(--muted);
+      font-size: .76rem;
+      text-align: right;
+    }
+
+    /* TOMBOL REPOSITORY */
+
+    .project-action {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      min-width: 155px;
+      padding-top: 2px;
+    }
+
+    .project-role {
+      margin-top: 0;
+      text-align: right;
+    }
+
+    .project-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      min-width: 155px;
+      padding: 12px 15px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--fg);
       text-decoration: none;
-      border-bottom: .06em solid currentColor;
-      overflow-wrap: anywhere
+      font-size: .76rem;
+      font-weight: 600;
+      letter-spacing: .01em;
+      transition:
+        background .3s ease,
+        color .3s ease,
+        border-color .3s ease,
+        transform .3s ease,
+        box-shadow .3s ease;
     }
 
-    .kontak a.surel:hover {
+    .project-link .github-icon {
+      font-size: 17px;
+    }
+
+    .project-link .link-label {
+      flex: 1;
+      text-align: left;
+    }
+
+    .project-link .external-icon {
+      font-size: 11px;
+      opacity: .6;
+      transition: transform .3s ease, opacity .3s ease;
+    }
+
+    .project-link:hover {
+      background: var(--project-button-bg);
+      color: var(--project-button-text);
+      border-color: var(--project-button-bg);
+      transform: translateY(-3px);
+      box-shadow: 0 7px 18px rgba(0, 0, 0, .12);
+    }
+
+    .project-link:hover .external-icon {
+      opacity: 1;
+      transform: translate(2px, -2px);
+    }
+
+    .projects li:hover .project-link:not(:hover) {
+      border-color: var(--bg);
+      color: var(--bg);
+    }
+
+    .projects li:hover .project-link:not(:hover):hover {
       background: var(--bg);
-      color: var(--fg)
+      color: var(--fg);
+      border-color: var(--bg);
     }
 
-    .kontak p {
-      margin: 1.75rem 0 0;
-      opacity: .8
+    .project-detail-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 155px;
+      padding: 12px 15px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: .76rem;
+      font-weight: 600;
+      letter-spacing: .01em;
+      cursor: pointer;
+      transition: color .25s ease, border-color .25s ease, transform .25s ease, background .25s ease;
+    }
+
+    .project-detail-trigger .detail-index {
+      font-variant-numeric: tabular-nums;
+      opacity: .8;
+    }
+
+    .project-detail-trigger .detail-arrow {
+      margin-left: auto;
+      font-size: .85rem;
+      transition: transform .25s ease;
+    }
+
+    .project-detail-trigger:hover {
+      color: var(--fg);
+      border-color: var(--line);
+      transform: translateY(-2px);
+    }
+
+    .project-detail-trigger:hover .detail-arrow {
+      transform: translateX(4px);
+    }
+
+    .projects li:hover .project-detail-trigger {
+      color: var(--bg);
+    }
+
+    .projects li:hover .project-detail-trigger:hover {
+      background: rgba(255, 255, 255, .08);
+      border-color: rgba(255, 255, 255, .35);
+    }
+
+    :root[data-theme="dark"] .projects li:hover .project-detail-trigger:hover {
+      background: rgba(0, 0, 0, .08);
+      border-color: rgba(0, 0, 0, .25);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .tags span {
+      display: inline-block;
+      border: 1px solid currentColor;
+      border-radius: 30px;
+      padding: 4px 12px;
+      font-size: .8rem;
+    }
+
+    /* ABOUT */
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 70px;
+    }
+
+    .about h2 {
+      margin: 0;
+      font-size: .95rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .about-lead {
+      margin: 0 0 25px;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+
+    .details {
+      list-style: none;
+      padding: 0;
+      margin: 35px 0 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .details li {
+      display: grid;
+      grid-template-columns: 115px 1fr;
+      gap: 15px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: .9rem;
+    }
+
+    .details b {
+      font-weight: 700;
+    }
+
+    /* EDUCATION */
+
+    .education-card {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 25px 0;
+    }
+
+    .education-card h3 {
+      margin: 0 0 5px;
+      font-size: 1.5rem;
+    }
+
+    .education-card p {
+      margin: 5px 0;
+      color: var(--muted);
+    }
+
+    .education-card .gpa {
+      margin-top: 15px;
+      font-weight: 700;
+      color: var(--fg);
+    }
+
+    /* EXPERIENCE */
+
+    .experience-card {
+      border-top: 1px solid var(--line);
+      padding: 25px 0;
+    }
+
+    .experience-card h3 {
+      margin: 0;
+      font-size: 1.3rem;
+    }
+
+    .experience-card p {
+      margin: 8px 0;
+      color: var(--muted);
+    }
+
+    /* PROJECT CASE FILE DRAWER */
+
+    .section-kicker {
+      margin: -30px 0 30px;
+      color: var(--muted);
+      font-size: .9rem;
+      max-width: 560px;
+    }
+
+    .project-drawer {
+      position: fixed;
+      inset: 0;
+      display: none;
+      z-index: 80;
+    }
+
+    .project-drawer.is-open {
+      display: block;
+    }
+
+    .project-drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, .28);
+      border: 0;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    :root[data-theme="dark"] .project-drawer-backdrop {
+      background: rgba(0, 0, 0, .52);
+    }
+
+    .project-drawer-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(100%, 620px);
+      background: var(--bg);
+      color: var(--fg);
+      border-left: 1px solid var(--line);
+      padding: clamp(20px, 4vw, 40px);
+      overflow: auto;
+      box-shadow: -20px 0 60px rgba(0, 0, 0, .08);
+      transform: translateX(24px);
+      opacity: 0;
+      transition: transform .28s ease, opacity .28s ease;
+    }
+
+    .project-drawer.is-open .project-drawer-panel {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .drawer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .drawer-label {
+      display: block;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      line-height: 1.05;
+      letter-spacing: -.05em;
+      font-weight: 800;
+      max-width: 480px;
+    }
+
+    .drawer-close {
+      background: transparent;
+      color: var(--fg);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 8px 14px;
+      font: inherit;
+      font-size: .8rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .drawer-close:hover {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    .drawer-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .drawer-meta-item span {
+      display: block;
+      font-size: .65rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .drawer-meta-item strong {
+      font-size: .9rem;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    .drawer-section {
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .drawer-section h4 {
+      margin: 0 0 10px;
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .drawer-section p {
+      margin: 0;
+      font-size: .96rem;
+      line-height: 1.7;
+      max-width: 52ch;
+    }
+
+    .drawer-section p+p {
+      margin-top: 10px;
+    }
+
+    .drawer-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .drawer-stack span {
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 5px 12px;
+      font-size: .76rem;
+    }
+
+    .drawer-actions {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .drawer-repo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: .82rem;
+      font-weight: 600;
+      transition: background .25s ease, color .25s ease, transform .25s ease;
+    }
+
+    .drawer-repo:hover {
+      background: var(--fg);
+      color: var(--bg);
+      transform: translateY(-2px);
+    }
+
+    .drawer-nav {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .drawer-nav-btn {
+      background: transparent;
+      color: var(--fg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font: inherit;
+      font-size: .74rem;
+      cursor: pointer;
+    }
+
+    .drawer-nav-btn:hover {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    .drawer-nav-count {
+      font-size: .74rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 42px;
+      text-align: center;
+    }
+
+    .drawer-hint {
+      margin: 16px 0 0;
+      font-size: .74rem;
+      color: var(--muted);
+    }
+
+    body.drawer-open {
+      overflow: hidden;
+    }
+
+    @media (max-width: 700px) {
+      .drawer-meta {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .project-drawer-panel {
+        width: 100%;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        top: 48px;
+        border-radius: 18px 18px 0 0;
+      }
+
+      .project-detail-trigger {
+        min-width: 0;
+        padding-left: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .project-drawer-panel {
+        transition: none;
+        transform: none;
+      }
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background: var(--fg);
+      color: var(--bg);
+      border: 0;
+    }
+
+    .contact .section-title {
+      opacity: .7;
+    }
+
+    .contact-email {
+      display: inline-block;
+      max-width: 100%;
+      font-size: clamp(1.4rem, 5.5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -.05em;
+      overflow-wrap: anywhere;
+      text-decoration: none;
+      border-bottom: 2px solid currentColor;
+    }
+
+    .contact-email:hover {
+      background: var(--bg);
+      color: var(--fg);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .contact-links a {
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+    }
+
+    .contact-links a:hover {
+      opacity: .65;
     }
 
     footer {
-      padding: 1.5rem 0 2.5rem;
-      font-size: .9rem;
       background: var(--fg);
-      color: var(--bg)
+      color: var(--bg);
+      padding: 25px 0;
+      font-size: .85rem;
     }
 
     footer .wrap {
       display: flex;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 15px;
       flex-wrap: wrap;
-      opacity: .7
+      opacity: .7;
     }
 
-    @media (max-width:760px) {
-      .karya li {
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .hero-layout {
         grid-template-columns: 1fr;
-        gap: .5rem
+        gap: 35px;
       }
 
-      .karya .peran {
-        text-align: left
+      .id-card-area {
+        justify-content: flex-start;
+        min-height: 420px;
+        padding: 10px 0 20px;
       }
 
-      .tentang {
-        grid-template-columns: 1fr
+      .id-card {
+        width: min(100%, 340px);
+      }
+
+      .technology-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .projects li {
+        grid-template-columns: 55px minmax(0, 1fr) 145px;
+        gap: 18px;
+      }
+
+      .project-action {
+        min-width: 0;
+      }
+
+      .project-link {
+        min-width: 140px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      nav {
+        gap: 13px;
+      }
+
+      nav a {
+        font-size: .8rem;
+      }
+
+      .projects li {
+        grid-template-columns: 1fr auto;
+        gap: 12px 15px;
+        padding: 28px 12px;
+      }
+
+      .project-year {
+        grid-column: 1 / -1;
+      }
+
+      .projects li>div:nth-child(2) {
+        grid-column: 1 / -1;
+      }
+
+      .project-action {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 8px;
+      }
+
+      .project-role {
+        text-align: left;
+      }
+
+      .project-link {
+        min-width: 150px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .wrap {
+        width: min(100% - 32px, 1152px);
+      }
+
+      header .wrap {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px 0;
       }
 
       nav {
-        gap: 1rem
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 12px 18px;
+      }
+
+      .technology-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .technology-grid li {
+        padding: 17px;
+        min-height: 125px;
+      }
+
+      .technology-grid .tech-logo {
+        width: 30px;
+        height: 30px;
+      }
+
+      .details li {
+        grid-template-columns: 85px 1fr;
+      }
+
+      .hero .wrap {
+        padding-top: 70px;
+        padding-bottom: 65px;
+      }
+
+      .hero h1 {
+        font-size: clamp(3.3rem, 15vw, 5rem);
+      }
+
+      .id-card-area {
+        justify-content: center;
+        min-height: 420px;
+      }
+
+      .id-card {
+        width: min(100%, 320px);
       }
     }
 
-    @media (prefers-reduced-motion:reduce) {
-      .hero h1 i {
-        animation: none
+    @media (max-width: 380px) {
+      .project-action {
+        align-items: flex-start;
+        flex-direction: column;
       }
 
-      html {
-        scroll-behavior: auto
+      .project-link {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
       }
 
-      .karya h3 {
-        transition: none
+      .id-card {
+        animation: none;
       }
     }
   </style>
 </head>
 
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="php" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.5">
-          <ellipse cx="12" cy="12" rx="10.5" ry="6.5" />
-        </g><text x="12" y="14.9" text-anchor="middle" font-size="8.5" font-weight="800"
-          font-family="Schibsted Grotesk,Arial,sans-serif" fill="currentColor">php</text>
-      </symbol>
-      <symbol id="laravel" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M12 2.5l8.5 4.9v9.2L12 21.5l-8.5-4.9V7.4z" />
-          <path d="M3.5 7.4L12 12.3l8.5-4.9M12 12.3v9.2" />
-        </g>
-      </symbol>
-      <symbol id="java" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M5 12h12v3a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" />
-          <path d="M17 13h1.5a2 2 0 0 1 0 4H16.5M8 3.5c-1.5 2 1.5 3 0 5.5M12 3c-1.5 2 1.5 3 0 6M4 21.5h14" />
-        </g>
-      </symbol>
-      <symbol id="mysql" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-          <ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" />
-          <path
-            d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8" />
-        </g>
-      </symbol>
-      <symbol id="html" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
-          <path d="M3.5 2.5h17L19 19l-7 2.5L5 19z" />
-        </g><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="800"
-          font-family="Schibsted Grotesk,Arial,sans-serif" fill="currentColor">5</text>
-      </symbol>
-      <symbol id="css" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
-          <path d="M3.5 2.5h17L19 19l-7 2.5L5 19z" />
-        </g><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="800"
-          font-family="Schibsted Grotesk,Arial,sans-serif" fill="currentColor">3</text>
-      </symbol>
-      <symbol id="js" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.5">
-          <rect x="2.75" y="2.75" width="18.5" height="18.5" />
-        </g><text x="19.5" y="19" text-anchor="end" font-size="9.5" font-weight="800"
-          font-family="Schibsted Grotesk,Arial,sans-serif" fill="currentColor">JS</text>
-      </symbol>
-      <symbol id="git" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M12 2l10 10-10 10L2 12z" />
-          <circle cx="9.5" cy="8.5" r="1.3" />
-          <circle cx="9.5" cy="15.5" r="1.3" />
-          <circle cx="14.8" cy="11.2" r="1.3" />
-          <path d="M9.5 9.8v4.4M9.5 10.4c0 1 3 .9 4-.2" />
-        </g>
-      </symbol>
-      <symbol id="figma" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
-          <path d="M12 2H9a3 3 0 0 0 0 6h3zM12 2h3a3 3 0 0 1 0 6h-3zM12 8H9a3 3 0 0 0 0 6h3zM12 14H9a3 3 0 1 0 3 3z" />
-          <circle cx="15" cy="11" r="3" />
-        </g>
-      </symbol>
-    </defs>
-  </svg>
 
   <header>
     <div class="wrap">
       <strong>Farhan Firmansyah</strong>
       <nav aria-label="Navigasi utama">
-        <a href="#tumpukan">Teknologi</a>
-        <a href="#karya">Proyek</a>
-        <a href="#tentang">Tentang</a>
-        <a href="#kontak">Kontak</a>
-        <button id="tema" type="button" aria-label="Ganti tema terang atau gelap">Ganti tema</button>
+        <a href="#technology">Teknologi</a>
+        <a href="#projects">Proyek</a>
+        <a href="#about">Tentang</a>
+        <a href="#education">Pendidikan</a>
+        <a href="#contact">Kontak</a>
+        <button id="themeButton" type="button">Ganti Tema</button>
       </nav>
     </div>
   </header>
 
   <main>
+
+    <!-- HERO -->
     <div class="hero" id="hero">
-      <div class="wrap" id="isi">
-        <h1><span><i>Farhan</i></span><span><i>Firmansyah</i></span></h1>
-        <p>Lulusan Teknik Informatika yang membangun aplikasi web dan desktop dengan PHP, Laravel, Java, dan MySQL.
-          <small>Terbuka untuk posisi software developer. Geser kursor atau jari di atas nama saya.</small>
-        </p>
+      <div class="wrap hero-layout" id="heroContent">
+
+        <div class="hero-intro">
+          <div class="hero-label">Fresh Graduate · Informatics Engineering</div>
+
+          <h1>
+            <span>Farhan</span>
+            <span>Firmansyah</span>
+          </h1>
+
+          <p>
+            Fresh Graduate Teknik Informatika yang memiliki minat
+            dalam pengembangan aplikasi web dan desktop menggunakan
+            PHP, Laravel, Java, dan MySQL.
+
+            <small>Terbuka untuk peluang Junior Software Developer.</small>
+          </p>
+        </div>
+
+        <!-- ANIMATED ID CARD -->
+        <div class="id-card-area">
+          <div class="id-card" id="idCard">
+
+            <div class="card-top">
+              <span class="card-brand">PERSONAL ID</span>
+              <span class="card-status">AVAILABLE</span>
+            </div>
+
+            <div class="card-profile">
+              <div class="card-avatar">
+                <img src="images/farhan.jpeg" alt="Foto profil Farhan Firmansyah">
+              </div>
+              <div>
+                <div class="card-name">Farhan Firmansyah</div>
+                <div class="card-role">
+                  Junior Software Developer<br>
+                  Informatics Engineering
+                </div>
+              </div>
+            </div>
+
+            <div class="card-divider"></div>
+
+            <div class="card-info">
+              <div>
+                <span class="card-info-label">Education</span>
+                <div class="card-info-value">
+                  Universitas<br>Indraprasta PGRI
+                </div>
+              </div>
+
+              <div>
+                <span class="card-info-label">GPA</span>
+                <div class="card-gpa">3.56</div>
+                <span class="card-info-label">/ 4.00</span>
+              </div>
+            </div>
+
+            <div class="card-divider"></div>
+
+            <div class="card-skills">
+              <span>PHP</span>
+              <span>Laravel</span>
+              <span>Java</span>
+              <span>MySQL</span>
+            </div>
+
+            <div class="card-footer">
+              <small>BEKASI, INDONESIA</small>
+              <span class="card-mark">FF.</span>
+            </div>
+
+          </div>
+        </div>
+
       </div>
-      <div class="lens" id="lensa" aria-hidden="true"></div>
+
+      <div class="lens" id="lens" aria-hidden="true"></div>
     </div>
 
-    <section id="tumpukan">
+    <!-- TECHNOLOGY -->
+    <section id="technology">
       <div class="wrap">
-        <h2>Teknologi yang saya pakai</h2>
-        <ul class="tumpukan" id="grid"></ul>
+        <h2 class="section-title">Teknologi yang Saya Gunakan</h2>
+        <ul class="technology-grid" id="technologyGrid"></ul>
       </div>
     </section>
 
-    <section id="karya">
+    <!-- PROJECTS -->
+    <section id="projects">
       <div class="wrap">
-        <h2>Proyek</h2>
-        <ul class="karya">
-          <li data-s="php mysql"><span class="thn">2026</span>
-            <div>
-              <h3>Rekomendasi Layanan Salon</h3>
-              <p class="ket">Aplikasi web untuk memilih layanan salon sesuai kategori dan kebutuhan, lengkap dengan
-                deskripsi dan harga.</p>
-              <div class="st"></div>
-            </div><span class="peran">Proyek individu</span>
+        <h2 class="section-title">Project Akademik</h2>
+        <p class="section-kicker">Empat project. Tiap satu punya masalah, pendekatan, dan hasil. Buka case file untuk
+          detail.</p>
+
+        <ul class="projects">
+
+          <li>
+            <span class="project-year">2026</span>
+            <div class="project-content">
+              <h3>Sistem Pendukung Keputusan Pemilihan Layanan Salon</h3>
+              <p class="description">
+                Project Tugas Akhir berupa aplikasi web untuk membantu
+                proses pemilihan layanan salon berdasarkan kriteria
+                menggunakan metode Analytical Hierarchy Process (AHP).
+                Dikembangkan dengan PHP dan MySQL.
+              </p>
+              <div class="tags">
+                <span>PHP</span>
+                <span>MySQL</span>
+                <span>AHP</span>
+                <span>Decision Support System</span>
+              </div>
+            </div>
+            <div class="project-action">
+              <span class="project-role">Proyek Individu</span>
+              <button type="button" class="project-detail-trigger" data-project="okesalon-ahp" aria-haspopup="dialog"
+                aria-controls="projectDrawer">
+                <span class="detail-index">01</span>
+                <span class="detail-label">Lihat case file</span>
+                <span class="detail-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+              <a href="https://github.com/foxhanss/OkeSalon-AHP" class="project-link" target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Lihat repository Sistem Pendukung Keputusan Pemilihan Layanan Salon">
+                <i class="fa-brands fa-github github-icon"></i>
+                <span class="link-label">View Repository</span>
+                <i class="fa-solid fa-arrow-up-right-from-square external-icon"></i>
+              </a>
+            </div>
           </li>
-          <li data-s="java mysql"><span class="thn">2025</span>
-            <div>
-              <h3>Pengarsipan Oke Salon</h3>
-              <p class="ket">Aplikasi desktop untuk mencatat dan mengarsipkan data, dengan tambah, lihat, ubah, hapus,
-                dan pencarian arsip.</p>
-              <div class="st"></div>
-            </div><span class="peran">Proyek kelompok</span>
+
+          <li>
+            <span class="project-year">2025</span>
+            <div class="project-content">
+              <h3>Sistem Pencatatan dan Pengarsipan pada Oke Salon</h3>
+              <p class="description">
+                Aplikasi desktop menggunakan Java dan MySQL untuk
+                membantu pencatatan serta pengarsipan data. Project
+                mencakup pengelolaan data, operasi CRUD, dan pencarian
+                data.
+              </p>
+              <div class="tags">
+                <span>Java</span>
+                <span>NetBeans IDE</span>
+                <span>MySQL</span>
+                <span>Desktop Application</span>
+              </div>
+            </div>
+            <div class="project-action">
+              <span class="project-role">Proyek Kelompok</span>
+              <button type="button" class="project-detail-trigger" data-project="salon-desktop" aria-haspopup="dialog"
+                aria-controls="projectDrawer">
+                <span class="detail-index">02</span>
+                <span class="detail-label">Lihat case file</span>
+                <span class="detail-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+              <a href="https://github.com/foxhanss/salon-project" class="project-link" target="_blank"
+                rel="noopener noreferrer" aria-label="Lihat repository Sistem Pencatatan dan Pengarsipan Oke Salon">
+                <i class="fa-brands fa-github github-icon"></i>
+                <span class="link-label">View Repository</span>
+                <i class="fa-solid fa-arrow-up-right-from-square external-icon"></i>
+              </a>
+            </div>
           </li>
-          <li data-s="laravel php mysql"><span class="thn">2025</span>
-            <div>
-              <h3>Rekomendasi Wisata Jawa</h3>
-              <p class="ket">Aplikasi web untuk menemukan destinasi wisata di Pulau Jawa berdasarkan preferensi dan
-                kriteria pengguna.</p>
-              <div class="st"></div>
-            </div><span class="peran">Proyek kelompok</span>
+
+          <li>
+            <span class="project-year">2025</span>
+            <div class="project-content">
+              <h3>Sistem Rekomendasi Destinasi Wisata di Pulau Jawa</h3>
+              <p class="description">
+                Aplikasi web untuk membantu pengguna menemukan destinasi
+                wisata di Pulau Jawa berdasarkan kriteria dan preferensi.
+                Dikembangkan menggunakan Laravel, PHP, dan MySQL.
+              </p>
+              <div class="tags">
+                <span>PHP</span>
+                <span>Laravel</span>
+                <span>MySQL</span>
+                <span>Web Development</span>
+              </div>
+            </div>
+            <div class="project-action">
+              <span class="project-role">Proyek Kelompok</span>
+              <button type="button" class="project-detail-trigger" data-project="wisata-jawa" aria-haspopup="dialog"
+                aria-controls="projectDrawer">
+                <span class="detail-index">03</span>
+                <span class="detail-label">Lihat case file</span>
+                <span class="detail-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+              <a href="https://github.com/foxhanss/Sistem-Rekomendasi-Wisata-Jawa" class="project-link" target="_blank"
+                rel="noopener noreferrer" aria-label="Lihat repository Sistem Rekomendasi Destinasi Wisata">
+                <i class="fa-brands fa-github github-icon"></i>
+                <span class="link-label">View Repository</span>
+                <i class="fa-solid fa-arrow-up-right-from-square external-icon"></i>
+              </a>
+            </div>
           </li>
+
+          <li>
+            <span class="project-year">2024</span>
+            <div class="project-content">
+              <h3>Sistem Pencatatan dan Pengarsipan Pengadilan Agama</h3>
+              <p class="description">
+                Aplikasi desktop berbasis Java untuk membantu pengelolaan
+                administrasi perkara dan pengarsipan dokumen. Memiliki
+                modul Form Master dan Form Transaksi, meliputi data jenis
+                perkara, penggugat, tergugat, hakim, panitera, pendaftaran,
+                persidangan, putusan, dan pengarsipan dokumen.
+              </p>
+              <div class="tags">
+                <span>Java</span>
+                <span>Java Swing</span>
+                <span>NetBeans</span>
+                <span>MySQL</span>
+                <span>JDBC</span>
+              </div>
+            </div>
+            <div class="project-action">
+              <span class="project-role">Proyek Kelompok</span>
+              <button type="button" class="project-detail-trigger" data-project="pengadilan-agama"
+                aria-haspopup="dialog" aria-controls="projectDrawer">
+                <span class="detail-index">04</span>
+                <span class="detail-label">Lihat case file</span>
+                <span class="detail-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+              <a href="https://github.com/foxhanss/PengadilanAgama" class="project-link" target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Lihat repository Sistem Pencatatan dan Pengarsipan Pengadilan Agama">
+                <i class="fa-brands fa-github github-icon"></i>
+                <span class="link-label">View Repository</span>
+                <i class="fa-solid fa-arrow-up-right-from-square external-icon"></i>
+              </a>
+            </div>
+          </li>
+
         </ul>
       </div>
     </section>
 
-    <section id="tentang">
-      <div class="wrap tentang">
-        <h2>Tentang</h2>
-        <div>
-          <p class="besar">Teliti pada detail, terbiasa bekerja dalam tim.</p>
-          <p>Saya lulusan S1 Teknik Informatika Universitas Indraprasta PGRI dengan IPK 3,56. Lewat proyek kuliah, baik
-            sendiri maupun berkelompok, saya belajar membangun aplikasi web dan desktop serta merancang database.</p>
-          <p>Skripsi saya membahas sistem pendukung keputusan pemilihan layanan salon dengan metode Analytical Hierarchy
-            Process (AHP) pada Oke Salon.</p>
-          <ul class="garis">
-            <li><b>2022</b><span>Mulai kuliah Teknik Informatika</span></li>
-            <li><b>2024</b><span>Anggota KPPS, membantu administrasi dan penghitungan suara</span></li>
-            <li><b>2025</b><span>Dua proyek kelompok: aplikasi wisata dan pengarsipan</span></li>
-            <li><b>2026</b><span>Proyek individu dan skripsi, lulus Agustus</span></li>
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="wrap about">
+        <h2 class="section-title">Tentang Saya</h2>
+
+        <div class="about-content">
+          <p class="about-lead">
+            Tertarik membangun solusi digital melalui teknologi.
+          </p>
+
+          <p>
+            Saya merupakan lulusan S1 Teknik Informatika dari
+            Universitas Indraprasta PGRI dengan IPK 3,56.
+            Memiliki ketertarikan pada software development,
+            khususnya pengembangan aplikasi berbasis web dan desktop.
+          </p>
+
+          <p>
+            Selama perkuliahan, saya telah mengembangkan beberapa
+            project akademik secara individu maupun berkelompok.
+            Pengalaman tersebut membantu saya memahami proses
+            pengembangan aplikasi, pemrograman, integrasi database,
+            serta pemecahan masalah.
+          </p>
+
+          <p>
+            Saya memiliki kemauan untuk terus belajar, mampu
+            beradaptasi dengan hal baru, dan berusaha menyelesaikan
+            pekerjaan secara terstruktur serta teliti.
+          </p>
+
+          <ul class="details">
+            <li><b>Fokus</b><span>Software Development</span></li>
+            <li><b>Backend</b><span>PHP, Laravel, Java</span></li>
+            <li><b>Database</b><span>MySQL</span></li>
+            <li><b>Tools</b><span>Git, GitHub, Figma, NetBeans</span></li>
+            <li><b>Domisili</b><span>Kota Bekasi, Jawa Barat</span></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section id="kontak" class="kontak">
+    <!-- EDUCATION -->
+    <section id="education">
       <div class="wrap">
-        <h2>Kontak</h2>
-        <a class="surel" href="mailto:farhanfirmansyah187@gmail.com">farhanfirmansyah187@gmail.com</a>
-        <p>Atau telepon <a href="tel:+6285213289116">085213289116</a>.</p>
+        <h2 class="section-title">Pendidikan</h2>
+
+        <div class="education-card">
+          <h3>Universitas Indraprasta PGRI</h3>
+          <p>S1 Teknik Informatika</p>
+          <p>2022 – 2026</p>
+          <p class="gpa">IPK: 3,56 / 4,00</p>
+        </div>
       </div>
     </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="wrap">
+        <h2 class="section-title">Pengalaman Organisasi dan Kepanitiaan</h2>
+
+        <div class="experience-card">
+          <h3>Anggota Kelompok Penyelenggara Pemungutan Suara (KPPS)</h3>
+          <p>2024</p>
+          <p>
+            Membantu pelaksanaan administrasi pemungutan suara,
+            mendukung proses pemungutan suara, serta membantu
+            penghitungan suara selama kegiatan pemilihan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2 class="section-title">Mari Terhubung</h2>
+
+        <a class="contact-email" href="mailto:farhanfirmansyah187@gmail.com">
+          farhanfirmansyah187@gmail.com
+        </a>
+
+        <div class="contact-links">
+          <a href="tel:+6285213289116">085213289116</a>
+          <a href="https://github.com/foxhanss" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/farhan-firmansyah-1bb480312" target="_blank"
+            rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer>
     <div class="wrap">
       <span>© 2026 Farhan Firmansyah</span>
-      <span>Jatisampurna, Kota Bekasi, Jawa Barat</span>
+      <span>Kota Bekasi, Jawa Barat</span>
     </div>
   </footer>
 
+  <!-- PROJECT CASE FILE DRAWER -->
+  <div class="project-drawer" id="projectDrawer" aria-hidden="true">
+    <button type="button" class="project-drawer-backdrop" id="drawerBackdrop" aria-label="Tutup case file"></button>
+    <aside class="project-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1">
+      <div class="drawer-top">
+        <div>
+          <span class="drawer-label" id="drawerLabel">Case file / 01</span>
+          <h3 class="drawer-title" id="drawerTitle">Project title</h3>
+        </div>
+        <button type="button" class="drawer-close" id="drawerClose">Tutup <span aria-hidden="true">[Esc]</span></button>
+      </div>
+
+      <div class="drawer-meta">
+        <div class="drawer-meta-item">
+          <span>Tahun</span>
+          <strong id="drawerYear">-</strong>
+        </div>
+        <div class="drawer-meta-item">
+          <span>Peran</span>
+          <strong id="drawerRole">-</strong>
+        </div>
+        <div class="drawer-meta-item">
+          <span>Tipe</span>
+          <strong id="drawerType">-</strong>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <h4>Masalah</h4>
+        <p id="drawerProblem"></p>
+      </div>
+
+      <div class="drawer-section">
+        <h4>Pendekatan</h4>
+        <p id="drawerApproach"></p>
+      </div>
+
+      <div class="drawer-section">
+        <h4>Hasil</h4>
+        <p id="drawerOutcome"></p>
+      </div>
+
+      <div class="drawer-section">
+        <h4>Stack</h4>
+        <div class="drawer-stack" id="drawerStack"></div>
+      </div>
+
+      <div class="drawer-actions">
+        <a class="drawer-repo" id="drawerRepo" href="#" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+          <span>Buka repository</span>
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </a>
+        <div class="drawer-nav" aria-label="Navigasi case file">
+          <button type="button" class="drawer-nav-btn" id="drawerPrev">Prev</button>
+          <span class="drawer-nav-count" id="drawerCount">1 / 4</span>
+          <button type="button" class="drawer-nav-btn" id="drawerNext">Next</button>
+        </div>
+      </div>
+      <p class="drawer-hint">Tip: Esc tutup. Panah kiri/kanan pindah case.</p>
+    </aside>
+  </div>
+
   <script>
-    (function () {
-      var S = { php: ['PHP', 'Bahasa'], laravel: ['Laravel', 'Framework'], java: ['Java', 'Bahasa'], mysql: ['MySQL', 'Database'], html: ['HTML', 'Web'], css: ['CSS', 'Web'], js: ['JavaScript', 'Web'], git: ['Git', 'Alat'], figma: ['Figma', 'Alat'] };
-      function ic(k) { return '<svg class="ic" aria-hidden="true"><use href="#' + k + '"/></svg>' }
-      document.getElementById('grid').innerHTML = Object.keys(S).map(function (k) {
-        return '<li>' + ic(k) + '<div><b>' + S[k][0] + '</b><small>' + S[k][1] + '</small></div></li>'
-      }).join('');
-      document.querySelectorAll('.karya li').forEach(function (li) {
-        li.querySelector('.st').innerHTML = li.dataset.s.split(' ').map(function (k) { return '<span>' + ic(k) + S[k][0] + '</span>' }).join('');
-      });
+    "use strict";
 
-      var root = document.documentElement, btn = document.getElementById('tema');
-      try { var t = localStorage.getItem('tema'); if (t) root.setAttribute('data-theme', t) } catch (e) { }
-      btn.addEventListener('click', function () {
-        var g = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
-        var n = g ? 'light' : 'dark'; root.setAttribute('data-theme', n);
-        try { localStorage.setItem('tema', n) } catch (e) { }
-      });
+    // =====================================
+    // TECHNOLOGY DATA
+    // =====================================
 
-      var hero = document.getElementById('hero'), lensa = document.getElementById('lensa');
-      var c = document.getElementById('isi').cloneNode(true);
-      c.removeAttribute('id');
-      c.querySelectorAll('i').forEach(function (i) { i.style.animation = 'none' });
-      lensa.appendChild(c);
-      var x = 0, y = 0, r = 0, tx = 0, ty = 0, tr = 0, on = false;
-      function tick() {
-        x += (tx - x) * .2; y += (ty - y) * .2; r += (tr - r) * .15;
-        lensa.style.clipPath = 'circle(' + r.toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px)';
-        if (Math.abs(tr - r) > .5 || Math.abs(tx - x) > .5 || Math.abs(ty - y) > .5) requestAnimationFrame(tick); else on = false;
+    const technologies = [
+      { name: "PHP", category: "Programming Language", icon: "php" },
+      { name: "Laravel", category: "PHP Framework", icon: "laravel" },
+      { name: "Java", category: "Programming Language", icon: "java", provider: "devicons" },
+      { name: "MySQL", category: "Database", icon: "mysql" },
+      { name: "HTML", category: "Markup Language", icon: "html5" },
+      { name: "CSS", category: "Stylesheet Language", icon: "css" },
+      { name: "JavaScript", category: "Programming Language", icon: "javascript" },
+      { name: "Git", category: "Version Control", icon: "git" },
+      { name: "GitHub", category: "Code Hosting Platform", icon: "github" },
+      { name: "Bootstrap", category: "CSS Framework", icon: "bootstrap" },
+      { name: "Tailwind CSS", category: "CSS Framework", icon: "tailwindcss" },
+      { name: "Figma", category: "UI/UX Design Tool", icon: "figma" }
+    ];
+
+    // =====================================
+    // RENDER TECHNOLOGY
+    // =====================================
+
+    const technologyGrid = document.getElementById("technologyGrid");
+
+    technologyGrid.innerHTML = technologies.map(item => {
+      const iconUrl = item.provider === "devicons"
+        ? `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${item.icon}/${item.icon}-original.svg`
+        : `https://cdn.simpleicons.org/${item.icon}`;
+
+      return `
+      <li>
+        <img
+          class="tech-logo"
+          src="${iconUrl}"
+          alt="${item.name} logo"
+          loading="lazy"
+          onerror="this.style.display='none'"
+        >
+        <div>
+          <b>${item.name}</b>
+          <small>${item.category}</small>
+        </div>
+      </li>
+    `;
+    }).join("");
+
+    // =====================================
+    // THEME SWITCHER
+    // =====================================
+
+    const root = document.documentElement;
+    const themeButton = document.getElementById("themeButton");
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      themeButton.textContent = theme === "dark" ? "Tema Terang" : "Tema Gelap";
+    }
+
+    try {
+      const savedTheme = localStorage.getItem("portfolio-theme");
+
+      if (savedTheme === "light" || savedTheme === "dark") {
+        applyTheme(savedTheme);
+      } else {
+        applyTheme(
+          window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light"
+        );
       }
-      function go() { if (!on) { on = true; requestAnimationFrame(tick) } }
-      hero.addEventListener('pointermove', function (e) {
-        var b = hero.getBoundingClientRect(); tx = e.clientX - b.left; ty = e.clientY - b.top; tr = Math.min(220, b.width * .32);
-        if (r < 1) { x = tx; y = ty } go();
+    } catch {
+      applyTheme("light");
+    }
+
+    themeButton.addEventListener("click", () => {
+      const current = root.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+
+      applyTheme(next);
+
+      try {
+        localStorage.setItem("portfolio-theme", next);
+      } catch {
+        // Tema tetap dapat digunakan tanpa penyimpanan.
+      }
+    });
+
+    // =====================================
+    // HERO TEXT LENS EFFECT
+    // =====================================
+
+    const hero = document.getElementById("hero");
+    const lens = document.getElementById("lens");
+    const heroContent = document.getElementById("heroContent");
+
+    const lensContent = heroContent.cloneNode(true);
+    lensContent.removeAttribute("id");
+
+    const clonedCard = lensContent.querySelector("#idCard");
+    if (clonedCard) {
+      clonedCard.removeAttribute("id");
+    }
+
+    lens.appendChild(lensContent);
+
+    let currentX = 0;
+    let currentY = 0;
+    let currentRadius = 0;
+
+    let targetX = 0;
+    let targetY = 0;
+    let targetRadius = 0;
+
+    let animationFrame = null;
+
+    function animateLens() {
+      currentX += (targetX - currentX) * 0.2;
+      currentY += (targetY - currentY) * 0.2;
+      currentRadius += (targetRadius - currentRadius) * 0.18;
+
+      lens.style.clipPath = `circle(${currentRadius}px at ${currentX}px ${currentY}px)`;
+
+      const moving =
+        Math.abs(targetX - currentX) > 0.5 ||
+        Math.abs(targetY - currentY) > 0.5 ||
+        Math.abs(targetRadius - currentRadius) > 0.5;
+
+      if (moving) {
+        animationFrame = requestAnimationFrame(animateLens);
+      } else {
+        animationFrame = null;
+      }
+    }
+
+    function startLensAnimation() {
+      if (animationFrame === null) {
+        animationFrame = requestAnimationFrame(animateLens);
+      }
+    }
+
+    hero.addEventListener("pointermove", event => {
+      if (event.pointerType === "touch") return;
+
+      const bounds = hero.getBoundingClientRect();
+
+      targetX = event.clientX - bounds.left;
+      targetY = event.clientY - bounds.top;
+      targetRadius = Math.min(220, bounds.width * 0.32);
+
+      if (currentRadius < 1) {
+        currentX = targetX;
+        currentY = targetY;
+      }
+
+      startLensAnimation();
+    });
+
+    hero.addEventListener("pointerleave", () => {
+      targetRadius = 0;
+      startLensAnimation();
+    });
+
+    // =====================================
+    // ID CARD 3D TILT EFFECT
+    // =====================================
+
+    const idCard = document.getElementById("idCard");
+    const idCardArea = document.querySelector(".id-card-area");
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (idCard && idCardArea && !reduceMotion) {
+      idCardArea.addEventListener("pointermove", event => {
+        if (event.pointerType === "touch") return;
+
+        const rect = idCard.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateY = ((x - centerX) / centerX) * 9;
+        const rotateX = ((centerY - y) / centerY) * 9;
+
+        idCard.style.animation = "none";
+        idCard.style.transform = `
+          perspective(1000px)
+          rotateX(${rotateX}deg)
+          rotateY(${rotateY}deg)
+          translateY(-5px)
+        `;
       });
-      hero.addEventListener('pointerleave', function () { tr = 0; go() });
-    })();
+
+      idCardArea.addEventListener("pointerleave", () => {
+        idCard.style.transform = "";
+        idCard.style.animation = "";
+      });
+    }
+
+    // =====================================
+    // PROJECT CASE FILE DRAWER
+    // =====================================
+
+    const projectCases = [
+      {
+        id: "okesalon-ahp",
+        index: "01",
+        title: "Sistem Pendukung Keputusan Pemilihan Layanan Salon",
+        year: "2026",
+        role: "Proyek Individu",
+        type: "Web app / DSS",
+        problem: "Pemilihan layanan salon sering masih subjektif. Kriteria seperti harga, kualitas, dan durasi belum dibandingkan dengan cara yang konsisten.",
+        approach: "Membangun aplikasi web DSS berbasis metode AHP. Pengguna memberi bobot kriteria, sistem mengolah perbandingan dan menghitung prioritas alternatif layanan menggunakan PHP dan MySQL.",
+        outcome: "Rekomendasi layanan keluar sebagai ranking yang bisa ditelusuri. Proses pilih layanan jadi lebih transparan, bukan sekadar feeling.",
+        stack: ["PHP", "MySQL", "AHP", "Decision Support System"],
+        repo: "https://github.com/foxhanss/OkeSalon-AHP",
+        repoLabel: "Lihat repository Sistem Pendukung Keputusan Pemilihan Layanan Salon"
+      },
+      {
+        id: "salon-desktop",
+        index: "02",
+        title: "Sistem Pencatatan dan Pengarsipan pada Oke Salon",
+        year: "2025",
+        role: "Proyek Kelompok",
+        type: "Desktop app",
+        problem: "Pencatatan dan arsip salon yang tersebar bikin data sulit dilacak. Proses cari riwayat jadi lambat dan rawan selip.",
+        approach: "Membangun aplikasi desktop Java (NetBeans) dengan database MySQL. Fokus pada alur CRUD data dan pencarian arsip agar operasional harian tercatat di satu tempat.",
+        outcome: "Data transaksi dan arsip tersimpan terstruktur. Alur catat, cari, dan kelola arsip jadi lebih langsung.",
+        stack: ["Java", "NetBeans IDE", "MySQL", "Desktop Application"],
+        repo: "https://github.com/foxhanss/salon-project",
+        repoLabel: "Lihat repository Sistem Pencatatan dan Pengarsipan Oke Salon"
+      },
+      {
+        id: "wisata-jawa",
+        index: "03",
+        title: "Sistem Rekomendasi Destinasi Wisata di Pulau Jawa",
+        year: "2025",
+        role: "Proyek Kelompok",
+        type: "Web app",
+        problem: "Pilihan destinasi wisata di Pulau Jawa banyak, tapi menyaring yang cocok dengan preferensi pengguna butuh waktu.",
+        approach: "Membangun aplikasi web dengan Laravel, PHP, dan MySQL. Data destinasi dikelola berdasar kriteria, lalu sistem menampilkan rekomendasi sesuai preferensi pengguna.",
+        outcome: "Pengguna dapat melihat shortlist destinasi yang lebih relevan tanpa menelusuri pilihan satu per satu secara manual.",
+        stack: ["PHP", "Laravel", "MySQL", "Web Development"],
+        repo: "https://github.com/foxhanss/Sistem-Rekomendasi-Wisata-Jawa",
+        repoLabel: "Lihat repository Sistem Rekomendasi Destinasi Wisata"
+      },
+      {
+        id: "pengadilan-agama",
+        index: "04",
+        title: "Sistem Pencatatan dan Pengarsipan Pengadilan Agama",
+        year: "2024",
+        role: "Proyek Kelompok",
+        type: "Desktop app",
+        problem: "Administrasi perkara melibatkan banyak entitas dan dokumen. Tanpa alur tercatat, pelacakan data perkara jadi rentan tidak rapi.",
+        approach: "Membangun aplikasi desktop Java Swing dengan MySQL (JDBC). Modul dipisah jadi Form Master (jenis perkara, penggugat, tergugat, hakim, panitera) dan Form Transaksi (pendaftaran, persidangan, putusan, pengarsipan).",
+        outcome: "Alur administrasi perkara tercatat end-to-end dalam satu sistem, dari data master sampai arsip dokumen.",
+        stack: ["Java", "Java Swing", "NetBeans", "MySQL", "JDBC"],
+        repo: "https://github.com/foxhanss/PengadilanAgama",
+        repoLabel: "Lihat repository Sistem Pencatatan dan Pengarsipan Pengadilan Agama"
+      }
+    ];
+
+    const drawer = document.getElementById("projectDrawer");
+    const drawerPanel = drawer ? drawer.querySelector(".project-drawer-panel") : null;
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const drawerClose = document.getElementById("drawerClose");
+    const drawerLabel = document.getElementById("drawerLabel");
+    const drawerTitle = document.getElementById("drawerTitle");
+    const drawerYear = document.getElementById("drawerYear");
+    const drawerRole = document.getElementById("drawerRole");
+    const drawerType = document.getElementById("drawerType");
+    const drawerProblem = document.getElementById("drawerProblem");
+    const drawerApproach = document.getElementById("drawerApproach");
+    const drawerOutcome = document.getElementById("drawerOutcome");
+    const drawerStack = document.getElementById("drawerStack");
+    const drawerRepo = document.getElementById("drawerRepo");
+    const drawerCount = document.getElementById("drawerCount");
+    const drawerPrev = document.getElementById("drawerPrev");
+    const drawerNext = document.getElementById("drawerNext");
+    const caseTriggers = Array.from(document.querySelectorAll(".project-detail-trigger"));
+
+    let activeCaseIndex = 0;
+    let lastTrigger = null;
+
+    function renderCase(index) {
+      const item = projectCases[index];
+      if (!item) return;
+
+      activeCaseIndex = index;
+      drawerLabel.textContent = `Case file / ${item.index}`;
+      drawerTitle.textContent = item.title;
+      drawerYear.textContent = item.year;
+      drawerRole.textContent = item.role;
+      drawerType.textContent = item.type;
+      drawerProblem.textContent = item.problem;
+      drawerApproach.textContent = item.approach;
+      drawerOutcome.textContent = item.outcome;
+      drawerCount.textContent = `${index + 1} / ${projectCases.length}`;
+
+      drawerStack.innerHTML = "";
+      item.stack.forEach(name => {
+        const chip = document.createElement("span");
+        chip.textContent = name;
+        drawerStack.appendChild(chip);
+      });
+
+      drawerRepo.href = item.repo;
+      drawerRepo.setAttribute("aria-label", item.repoLabel);
+    }
+
+    function openCase(index, trigger) {
+      if (!drawer) return;
+      lastTrigger = trigger || null;
+      renderCase(index);
+      drawer.classList.add("is-open");
+      drawer.setAttribute("aria-hidden", "false");
+      document.body.classList.add("drawer-open");
+      requestAnimationFrame(() => {
+        if (drawerClose) drawerClose.focus({ preventScroll: true });
+      });
+    }
+
+    function closeCase() {
+      if (!drawer) return;
+      drawer.classList.remove("is-open");
+      drawer.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("drawer-open");
+      if (lastTrigger && typeof lastTrigger.focus === "function") {
+        lastTrigger.focus({ preventScroll: true });
+      }
+    }
+
+    function moveCase(direction) {
+      const total = projectCases.length;
+      const nextIndex = (activeCaseIndex + direction + total) % total;
+      renderCase(nextIndex);
+    }
+
+    caseTriggers.forEach(trigger => {
+      trigger.addEventListener("click", () => {
+        const id = trigger.getAttribute("data-project");
+        const index = projectCases.findIndex(item => item.id === id);
+        openCase(index >= 0 ? index : 0, trigger);
+      });
+    });
+
+    if (drawerBackdrop) drawerBackdrop.addEventListener("click", closeCase);
+    if (drawerClose) drawerClose.addEventListener("click", closeCase);
+    if (drawerPrev) drawerPrev.addEventListener("click", () => moveCase(-1));
+    if (drawerNext) drawerNext.addEventListener("click", () => moveCase(1));
+
+    document.addEventListener("keydown", event => {
+      if (!drawer || !drawer.classList.contains("is-open")) return;
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeCase();
+        return;
+      }
+
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        moveCase(-1);
+        return;
+      }
+
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        moveCase(1);
+        return;
+      }
+
+      if (event.key === "Tab" && drawerPanel) {
+        const focusable = drawerPanel.querySelectorAll(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        const items = Array.from(focusable).filter(el => !el.disabled && el.offsetParent !== null);
+        if (!items.length) {
+          event.preventDefault();
+          drawerPanel.focus();
+          return;
+        }
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    // =====================================
+    // REDUCED MOTION ACCESSIBILITY
+    // =====================================
+
+    if (reduceMotion) {
+      hero.style.cursor = "default";
+      lens.style.display = "none";
+    }
   </script>
+
 </body>
 
 </html>
